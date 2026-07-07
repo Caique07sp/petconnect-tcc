@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #d0b1fa;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh; /* Garante que o body ocupe toda a altura da viewport */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #fundo {
+            width: 120vw;
+            max-width: 1500px; /* Limita a largura máxima para desktops muito grandes */
+            height: 96vh;
+            max-height: 900px; /* Limita a altura máxima para evitar elementos muito grandes */
+            background-color: #e8d8ff;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: row; /* Padrão: logo e imagem à esquerda, conteúdo à direita */
+            justify-content: space-between; /* Espaço entre as seções */
+            align-items: center; /* Alinha verticalmente no centro */
+            padding: 20px 40px; /* Padding geral para o container */    
+            box-sizing: border-box;
+            overflow: hidden; /* Garante que elementos fora não apareçam */
+            position: relative; /* Para posicionar elementos internos se necessário */
+        }
+
+        .secao-esquerda {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 100%; /* Ocupa a altura total do #fundo */
+            padding-bottom: 20px; /* Espaço para a imagem do animal */
+        }
+
+        .logo {
+            width: 250px; /* Tamanho ajustável da logo */
+            height: auto;
+            margin-top: -40px; /* Espaço do topo */
+            
+        }
+
+        .animal {
+            width: 550px; /* Tamanho ajustável do animal */
+            height: auto;
+            position: relative; /* Para o posicionamento dentro da seção */
+            bottom: 0; /* Alinha na parte inferior da seção */
+        }
+
+        .direita {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centraliza o conteúdo à direita */
+            text-align: center;
+            padding-right: 20px;
+            gap: 20px; /* Espaçamento entre os elementos da coluna */
+        }
+
+        .texto h1 {
+            font-size: 4.0vw; /* Tamanho de fonte responsivo */
+            margin: 0;
+        }
+
+        .texto span {
+            color: #2B1568;
+            font-size: 4.0vw; /* Tamanho de fonte responsivo */
+            font-weight: bold;
+            display: block; /* Garante que "PetConnect" fique em uma nova linha */
+        }
+
+        .botao a {
+            background-color: #B98CF8;
+            color: white;
+            padding: 10px 80px; /* Padding ajustável */
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 2.2vw; /* Tamanho de fonte responsivo */
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .botao a:hover {
+            background-color: #9e50b1;
+        }
+
+        .cadastro {
+            font-weight: 200;
+            font-size: 1.5vw; /* Tamanho de fonte responsivo */
+        }
+
+        .cadastro a {
+            color: #9E50B1;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .cadastro a:hover {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .frase-final {
+            font-size: 1.8vw; /* Tamanho de fonte responsivo */
+            color: #000000;
+            font-weight: 700;
+            margin-top: 60px; /* Espaço acima da frase */
+        }
+
+        /* --- MEDIA QUERIES --- */
+
+        /* Para telas menores que 1200px (Laptops menores) */
+        @media (max-width: 1200px) {
+            #fundo {
+                padding: 20px;
+            }
+
+            .logo {
+                width: 200px;
+            }
+
+            .animal {
+                width: 450px;
+            }
+
+            .texto h1,
+            .texto span {
+                font-size: 40px; /* Fixa o tamanho para evitar que fique muito pequeno */
+            }
+
+            .botao a {
+                padding: 18px 70px;
+                font-size: 22px;
+            }
+
+            .cadastro {
+                font-size: 14px;
+            }
+
+            .frase-final {
+                font-size: 16px;
+                margin-top: 30px;
+            }
+        }
+
+        /* Para telas menores que 992px (Tablets em paisagem) */
+        @media (max-width: 992px) {
+            #fundo {
+                flex-direction: column; /* Empilha os elementos verticalmente */
+                height: auto; /* Permite que a altura se ajuste ao conteúdo */
+                padding: 30px 20px;
+                max-width: 90vw;
+            }
+
+            .secao-esquerda {
+                flex-direction: row; /* Logo e animal lado a lado (se couber) */
+                justify-content: center;
+                align-items: flex-end; /* Alinha o animal ao fundo da linha */
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            
+            .logo {
+                position: absolute; /* Posiciona a logo no topo */
+                top: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 180px;
+            }
+
+            .animal {
+                width: 350px;
+                margin-top: 50px; /* Espaço para a logo */
+                position: relative;
+                left: auto;
+                bottom: auto;
+            }
+
+            .direita {
+                padding-right: 0;
+                width: 100%;
+            }
+
+            .texto {
+                margin-top: 20px; /* Espaço entre a imagem e o texto */
+            }
+
+            .texto h1,
+            .texto span {
+                font-size: 36px;
+            }
+
+            .botao a {
+                padding: 15px 60px;
+                font-size: 20px;
+            }
+
+            .cadastro {
+                font-size: 14px;
+            }
+
+            .frase-final {
+                font-size: 15px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Para telas menores que 768px (Tablets em retrato e smartphones grandes) */
+        @media (max-width: 768px) {
+            #fundo {
+                padding: 20px 15px;
+            }
+
+            .logo {
+                width: 150px;
+                top: 20px;
+            }
+
+            .animal {
+                width: 300px;
+                margin-top: 40px;
+            }
+
+            .texto h1,
+            .texto span {
+                font-size: 30px;
+            }
+
+            .botao a {
+                padding: 12px 50px;
+                font-size: 18px;
+            }
+
+            .cadastro {
+                font-size: 13px;
+            }
+
+            .frase-final {
+                font-size: 14px;
+            }
+        }
+
+        /* Para telas menores que 600px (Smartphones) */
+        @media (max-width: 600px) {
+            #fundo {
+                border-radius: 20px;
+                padding: 15px 10px;
+            }
+
+            .secao-esquerda {
+                flex-direction: column; /* Empilha logo e animal */
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            .logo {
+                position: relative; /* Volta ao fluxo normal */
+                top: auto;
+                left: auto;
+                transform: none;
+                margin-bottom: 20px;
+                width: 120px;
+            }
+
+            .animal {
+                width: 250px;
+                margin-top: 0;
+            }
+
+            .texto h1,
+            .texto span {
+                font-size: 26px;
+            }
+
+            .botao a {
+                padding: 10px 40px;
+                font-size: 16px;
+            }
+
+            .cadastro {
+                font-size: 12px;
+            }
+
+            .frase-final {
+                font-size: 13px;
+                max-width: 90%; /* Limita a largura para evitar quebras de linha estranhas */
+            }
+        }
+
+        /* Para telas muito pequenas (smartphones menores) */
+        @media (max-width: 400px) {
+            .animal {
+                width: 200px;
+            }
+
+            .texto h1,
+            .texto span {
+                font-size: 22px;
+            }
+
+            .botao a {
+                padding: 8px 30px;
+                font-size: 14px;
+            }
+
+            .cadastro {
+                font-size: 11px;
+            }
+
+            .frase-final {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="fundo">
+        <div class="secao-esquerda">
+            <img class="logo" src="img/PetConnect.png" alt="Logo">
+            <img class="animal" src="img/CA.avif" alt="Cachorro">
+        </div>
+
+        <div class="direita">
+            <div class="texto">
+                <h1>Bem-vindos ao</h1>
+                <span>PetConnect</span>
+            </div>
+
+            <div class="botao">
+                <a href="login.php">Entrar</a>
+            </div>
+
+            <div class="cadastro">
+                Não tem uma conta? <a href="form_cadastro.php">Cadastre-se</a>
+            </div>
+
+            <div class="frase-final">
+                Seja a mudança que você deseja ver no mundo
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+Entrou no deletar_pet
+Tentando deletar pet ID: 3
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 6
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 8
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 9
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 13
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 12
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 24
+Pet deletado
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
+Entrou no deletar_pet
+Tentando deletar pet ID: 0
+Pet não pertence ao usuário
